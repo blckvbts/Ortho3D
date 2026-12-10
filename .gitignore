@@ -61,3 +61,8 @@ desktop.ini
 
 # Arquivos acidentais de comandos Git
 egmentacao*
+
+# Modelos STL gerados na raiz
+/ortese_metade_1.stl
+/ortese_metade_2.stl
+/ortese_solida.stl
