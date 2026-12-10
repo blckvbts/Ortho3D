@@ -13,23 +13,23 @@ from gerenciamento.gerenciador_modelo import (
     GerenciadorModelo
 )
 
-from interface_anatomica import (
+from interface.interface_anatomica import (
     InterfaceAnatomica
 )
 
-from interface_analise_unificada import (
+from interface.interface_analise_unificada import (
     InterfaceAnaliseUnificada
 )
 
-from interface_relatorios_unificada import (
+from interface.interface_relatorios_unificada import (
     InterfaceRelatoriosUnificada
 )
 
-from interface_experimentos_anatomicos import (
+from interface.interface_experimentos_anatomicos import (
     InterfaceExperimentosAnatomicos
 )
 
-from interface_fabricacao_unificada import (
+from interface.interface_fabricacao_unificada import (
     InterfaceFabricacaoUnificada
 )
 

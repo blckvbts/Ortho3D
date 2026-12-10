@@ -17,11 +17,11 @@ from PySide6.QtWidgets import (
     QCheckBox
 )
 
-from interface_unificada import (
+from interface.interface_unificada import (
     Ortho3DUnificado
 )
 
-from interface_segmentacao import (
+from interface.interface_segmentacao import (
     InterfaceSegmentacao
 )
 

@@ -20,7 +20,7 @@ def main():
 
     from PySide6.QtWidgets import QApplication
 
-    from interface_projeto_unificado import (
+    from interface.interface_projeto_unificado import (
         Ortho3DProjetoUnificado
     )
 
@@ -28,7 +28,7 @@ def main():
 
     app.setApplicationName("Ortho3D")
 
-    from tema_visual import aplicar_tema
+    from interface.tema_visual import aplicar_tema
 
     aplicar_tema(app)
 
