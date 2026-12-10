@@ -3,11 +3,11 @@ import time
 
 from pathlib import Path
 
-from geometry import gerar_ortese
+from geometria.geometry import gerar_ortese
 
-from validation import analisar_malha
+from geometria.validation import analisar_malha
 
-from report import (
+from relatorios.report import (
     salvar_relatorio,
     salvar_experimentos,
     gerar_graficos

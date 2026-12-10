@@ -1,6 +1,6 @@
 import pytest
 
-from geometry import gerar_ortese
+from geometria.geometry import gerar_ortese
 
 from modelos.modelo_voronoi import (
     gerar_modelo_voronoi

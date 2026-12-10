@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtCore import Qt
 
-from geometry import gerar_ortese
+from geometria.geometry import gerar_ortese
 
 from modelos.modelo_voronoi import (
     gerar_modelo_voronoi

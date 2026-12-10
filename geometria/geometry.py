@@ -5,7 +5,7 @@ import trimesh
 from shapely.geometry import MultiPoint, box
 from shapely.ops import voronoi_diagram, unary_union
 
-from fixacao import adicionar_fixacoes
+from geometria.fixacao import adicionar_fixacoes
 
 
 # ======================================

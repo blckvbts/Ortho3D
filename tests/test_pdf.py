@@ -2,7 +2,7 @@ import pytest
 
 from pypdf import PdfReader
 
-from pdf_unificado import (
+from relatorios.pdf_unificado import (
     gerar_pdf_unificado
 )
 
@@ -10,7 +10,7 @@ from gerenciador_modelo import (
     GerenciadorModelo
 )
 
-from geometry import gerar_ortese
+from geometria.geometry import gerar_ortese
 
 from modelos.validacao_anatomica import (
     validar_ortese

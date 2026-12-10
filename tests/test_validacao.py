@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from validation import (
+from geometria.validation import (
     qualidade_triangulos,
     analisar_arestas,
     contar_faces_degeneradas,

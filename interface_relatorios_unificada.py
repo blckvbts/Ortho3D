@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
     QApplication
 )
 
-from validation import qualidade_triangulos
+from geometria.validation import qualidade_triangulos
 
 
 # ==========================================
@@ -748,7 +748,7 @@ class InterfaceRelatoriosUnificada(QWidget):
             # Importacao tardia para evitar
             # falhas na abertura do programa.
 
-            from pdf_unificado import (
+            from relatorios.pdf_unificado import (
                 gerar_pdf_unificado
             )
 

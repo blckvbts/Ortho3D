@@ -2,8 +2,8 @@ import pytest
 import numpy as np
 import trimesh
 
-from geometry import gerar_ortese
-from validation import analisar_malha
+from geometria.geometry import gerar_ortese
+from geometria.validation import analisar_malha
 
 
 @pytest.fixture(scope="module")

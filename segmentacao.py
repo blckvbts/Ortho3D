@@ -8,7 +8,7 @@ from datetime import datetime
 import numpy as np
 import trimesh
 
-from validation import analisar_malha
+from geometria.validation import analisar_malha
 
 from modelos.validacao_anatomica import (
     validar_metade

@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QHeaderView
 )
 
-from validation import qualidade_triangulos
+from geometria.validation import qualidade_triangulos
 
 
 from utilitarios import converter_pyvista
