@@ -1,4 +1,4 @@
-﻿
+
 import numpy as np
 import pyvista as pv
 
@@ -28,26 +28,7 @@ from PySide6.QtWidgets import (
 from validation import qualidade_triangulos
 
 
-def converter_pyvista(malha):
-
-    faces = np.column_stack([
-
-        np.full(
-            len(malha.faces),
-            3,
-            dtype=np.int64
-        ),
-
-        malha.faces
-
-    ]).ravel()
-
-    return pv.PolyData(
-
-        malha.vertices,
-
-        faces
-    )
+from utilitarios import converter_pyvista
 
 
 class InterfaceAnaliseUnificada(QWidget):
