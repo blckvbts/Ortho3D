@@ -1,12 +1,12 @@
 import argparse
 from pathlib import Path
 
-from analise_cientifica import (
+from cientifico.analise_cientifica import (
     carregar_resultados,
     exportar_analise
 )
 
-from graficos_cientificos import (
+from cientifico.graficos_cientificos import (
     gerar_graficos_cientificos
 )
 

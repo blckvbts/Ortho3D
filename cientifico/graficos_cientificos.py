@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from analise_cientifica import (
+from cientifico.analise_cientifica import (
     calcular_taxas,
     gerar_resumo_estatistico
 )

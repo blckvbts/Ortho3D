@@ -10,7 +10,7 @@ def main():
 
     if "--experimentos" in sys.argv:
 
-        from experimentos import (
+        from cientifico.experimentos import (
             executar_experimentos
         )
 

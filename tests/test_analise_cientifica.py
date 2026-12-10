@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analise_cientifica import (
+from cientifico.analise_cientifica import (
     calcular_estatisticas,
     validar_resultados,
     calcular_taxas,

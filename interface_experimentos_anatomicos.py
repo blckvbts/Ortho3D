@@ -40,7 +40,7 @@ from PySide6.QtWidgets import (
     QScrollArea, QTabWidget, QFileDialog, QAbstractItemView
 )
 
-from experimentos_anatomicos import (
+from cientifico.experimentos_anatomicos import (
     executar_experimentos_anatomicos
 )
 
@@ -948,8 +948,8 @@ class WorkerCientifico(QThread):
     def run(self):
         try:
             if self.modo == "analise":
-                from analise_cientifica import carregar_resultados, validar_resultados, exportar_analise
-                from graficos_cientificos import gerar_graficos_cientificos
+                from cientifico.analise_cientifica import carregar_resultados, validar_resultados, exportar_analise
+                from cientifico.graficos_cientificos import gerar_graficos_cientificos
                 tabela = carregar_resultados(self.dados) if isinstance(self.dados, Path) else validar_resultados(self.dados)
                 referencias = {}
                 if "variavel" in tabela.columns:
@@ -964,7 +964,7 @@ class WorkerCientifico(QThread):
                 if tabelas["comparacoes"] is None:
                     tabelas["comparacoes"] = pd.DataFrame()
             else:
-                from experimentos_otimizacao import comparar_otimizadores, salvar_comparacao
+                from cientifico.experimentos_otimizacao import comparar_otimizadores, salvar_comparacao
                 malhas, nome, mesa, margem = self.dados
                 tabela = pd.concat([comparar_otimizadores(m, nome + " - metade " + str(i), mesa=mesa, margem=margem) for i, m in enumerate(malhas, 1)], ignore_index=True)
                 resumo = salvar_comparacao(tabela, self.pasta)
