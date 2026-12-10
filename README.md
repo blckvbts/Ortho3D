@@ -84,3 +84,38 @@ A compilação da arquitetura reorganizada ainda precisa ser validada no Windows
 Projeto desenvolvido para a disciplina de Computação Gráfica do curso de Engenharia da Computação do Instituto Federal do Maranhão (IFMA).
 
 **Protótipo exclusivamente acadêmico e experimental.** Os modelos não possuem validação mecânica, biológica ou clínica e não devem ser utilizados para tratamento ou imobilização de fraturas reais. As estimativas de fabricação não substituem um fatiador nem ensaios físicos.
+
+## Demonstração da aplicação
+
+### Interface principal
+
+![Interface principal](docs/imagens/interface_principal.png)
+
+### Modelagem anatômica
+
+| Região distal do rádio | Região do cotovelo |
+|---|---|
+| ![Rádio](docs/imagens/ortese_radio.png) | ![Cotovelo](docs/imagens/ortese_cotovelo.png) |
+
+### Análise geométrica
+
+![Análise geométrica](docs/imagens/analise_geometrica.png)
+
+### Experimentos científicos
+
+![Experimentos](docs/imagens/experimentos.png)
+
+### Fabricação aditiva
+
+| Otimização da orientação | Segmentação |
+|---|---|
+| ![Fabricação](docs/imagens/fabricacao.png) | ![Segmentação](docs/imagens/segmentacao.png) |
+
+### Relatórios técnicos
+
+![Relatórios](docs/imagens/relatorios.png)
+
+## Download
+
+A distribuição executável para Windows está disponível na
+[página de versões do Ortho3D](https://github.com/Emillynay/Ortho3D/releases).
