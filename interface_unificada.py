@@ -427,17 +427,18 @@ class Ortho3DUnificado(QMainWindow):
     # ======================================
 
     def ocupado(self):
-        
-        return bool(
-            
-            self.modelagem.ocupado()
-            
-            or self.experimentos.ocupado()
-            
-            or self.fabricacao.ocupado()
-            
-            or self.relatorios.ocupado()
-    )
+        for nome in ("modelagem", "experimentos", "fabricacao",
+                     "relatorios", "segmentacao"):
+            interface = getattr(self, nome, None)
+            metodo = getattr(interface, "ocupado", None)
+            if callable(metodo) and metodo():
+                return True
+            worker = getattr(interface, "worker", None)
+            if worker is not None and callable(getattr(worker, "isRunning", None)):
+                if worker.isRunning():
+                    return True
+        return False
+
 
     # ======================================
     # ENCERRAMENTO

@@ -186,18 +186,7 @@ class Ortho3DProjetoUnificado(Ortho3DUnificado):
 
         menu.addAction(acao_salvar_como)
 
-        menu.addSeparator()
 
-        acao_restaurar = QAction(
-            "Restaurar configuracoes iniciais",
-            self
-        )
-
-        acao_restaurar.triggered.connect(
-            self.novo_projeto
-        )
-
-        menu.addAction(acao_restaurar)
 
     # ======================================
     # TITULO DA JANELA
@@ -433,68 +422,7 @@ class Ortho3DProjetoUnificado(Ortho3DUnificado):
     # PROCESSAMENTOS ATIVOS
     # ======================================
 
-    def ocupado(self):
 
-        if super().ocupado():
-            return True
-
-        interfaces = [
-
-            getattr(
-                self,
-                "modelagem",
-                None
-            ),
-
-            getattr(
-                self,
-                "experimentos",
-                None
-            ),
-
-            getattr(
-                self,
-                "fabricacao",
-                None
-            ),
-
-            getattr(
-                self,
-                "segmentacao",
-                None
-            )
-        ]
-
-        for interface in interfaces:
-
-            if interface is None:
-                continue
-
-            metodo = getattr(
-                interface,
-                "ocupado",
-                None
-            )
-
-            if callable(metodo):
-
-                if metodo():
-                    return True
-
-            worker = getattr(
-                interface,
-                "worker",
-                None
-            )
-
-            if worker is not None:
-
-                if hasattr(worker, "isRunning"):
-
-                    if worker.isRunning():
-                        return True
-
-        return False
 
     def verificar_disponibilidade(self):
 
@@ -812,26 +740,9 @@ class Ortho3DProjetoUnificado(Ortho3DUnificado):
     # ======================================
 
     def invalidar_resultados(self):
+        # ModelagemUnificada emite modelo_invalidado, conectado ao gerenciador.
+        self.modelagem.marcar_alteracao()
 
-        self.gerenciador.invalidar()
-
-        modelagem = getattr(
-            self,
-            "modelagem",
-            None
-        )
-
-        if modelagem is not None:
-
-            metodo = getattr(
-                modelagem,
-                "marcar_alteracao",
-                None
-            )
-
-            if callable(metodo):
-
-                metodo()
 
     # ======================================
     # NOVO PROJETO
