@@ -1,65 +1,86 @@
 # Ortho3D
 
-**Da geometria computacional à fabricação personalizada.**
+**Modelagem paramétrica de órteses com diagramas de Voronoi e fabricação aditiva.**
 
-## Sobre o projeto
+![Python](https://img.shields.io/badge/Python-3.7-blue) ![Testes](https://img.shields.io/badge/testes-195%20aprovados-brightgreen) ![Projeto](https://img.shields.io/badge/projeto-acad%C3%AAmico-lightgrey)
 
-O Ortho3D é um software acadêmico desenvolvido em Python para modelagem paramétrica de órteses ortopédicas personalizadas, utilizando fundamentos de Computação Gráfica e diagramas de Voronoi.
+## Sobre
 
-O sistema permite gerar modelos tridimensionais a partir das dimensões de um antebraço, aplicar padrões geométricos vazados, analisar a qualidade das malhas e preparar os modelos para fabricação aditiva.
+O Ortho3D é um protótipo acadêmico de Computação Gráfica desenvolvido para gerar modelos tridimensionais de órteses do membro superior a partir de parâmetros geométricos e medidas anatômicas. O sistema combina modelagem paramétrica, diagramas de Voronoi, triangulação e validação de malhas com recursos de preparação para impressão 3D.
 
 ## Funcionalidades
 
-- Modelagem paramétrica tridimensional.
-- Geração de estruturas utilizando diagramas de Voronoi.
-- Personalização das dimensões e características geométricas.
-- Visualização tridimensional interativa.
-- Análise topológica e geométrica.
-- Mapeamento da qualidade dos triângulos.
-- Experimentos computacionais automatizados.
-- Estimativa de economia de material.
-- Preparação geométrica para impressão 3D.
-- Exportação de arquivos STL.
-- Salvamento e carregamento de projetos.
+- Modelos tubulares e anatômicos para as regiões do rádio distal e cotovelo.
+- Personalização de dimensões, espessura, folga e padrão de perfurações.
+- Visualização 3D interativa e análise da qualidade das malhas.
+- Estimativas de volume, massa e economia de material.
+- Experimentos computacionais e análise de resultados.
+- Otimização de orientação e segmentação conforme o volume disponível da impressora.
+- Exportação STL e relatórios; salvamento e abertura de projetos.
 
-## Tecnologias utilizadas
+## Instalação e execução
 
-- Python
-- NumPy
-- SciPy
-- Shapely
-- Trimesh
-- Triangle
-- PyVista
-- PySide6
-- Open3D
-- Pandas
-- Matplotlib
-
-## Instalação
-
-```bash
-python -m venv .venv
-```
-
-No Windows:
+Ambiente de referência: Windows, Python 3.7.0 e PySide6 6.2.4. A instalação em outros ambientes ainda precisa ser validada. Python 3.7 está fora do suporte oficial; as versões fixadas são mantidas para reproduzir o ambiente acadêmico de referência.
 
 ```powershell
+git clone https://github.com/Emillynay/Ortho3D.git
+cd Ortho3D
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python main.py
 ```
 
+O comando de clonagem pressupõe que o repositório já esteja publicado.
+
+## Arquitetura
+
+| Pacote | Responsabilidade |
+|---|---|
+| `anatomia` | Perfis, seções e trajetórias anatômicas |
+| `modelos` | Geração e validação dos modelos anatômicos |
+| `geometria` | Geometria, fixação e análise de malhas |
+| `cientifico` | Experimentos, análise e gráficos |
+| `fabricacao` | Preparação, orientação e segmentação |
+| `gerenciamento` | Estado, configurações e persistência |
+| `interface` | Interface gráfica e visualização |
+| `relatorios` | Exportação de resultados e relatórios |
+
+## Tecnologias
+
+Python, NumPy, SciPy, Shapely, Triangle, Trimesh, Open3D, python-fcl, Rtree, PyVista, VTK, PySide6, pandas, Matplotlib e ReportLab.
+
+## Testes e diagnóstico
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q
+python verificar_projeto.py
+```
+
+No ambiente de referência, o diagnóstico de 10/12/2026 registrou 195 testes aprovados, 8 pacotes internos importados e nenhuma falha de diagnóstico. Permaneceram 12 avisos de bibliotecas, incluindo um aviso de possível incompatibilidade binária do NumPy.
+
 ## Resultados experimentais
 
-Foram realizados dez experimentos computacionais, variando os parâmetros geométricos e a resolução da triangulação.
+Nos dez experimentos preliminares com modelos tubulares, a redução de volume em relação aos respectivos modelos sólidos de referência variou de 61,88% a 72,72%. Esses resultados não representam uma avaliação mecânica ou clínica, nem garantem a mesma redução para modelos anatômicos ou condições reais de impressão.
 
-Todos os modelos passaram nas verificações geométricas implementadas, apresentando redução de volume de material entre 61,88% e 72,72% em relação aos respectivos modelos sólidos de referência.
+## Compilação
 
-## Contexto acadêmico
+```powershell
+python -m pip install -r requirements-build.txt
+python -m PyInstaller --clean --noconfirm Ortho3D.spec
+```
+
+A compilação da arquitetura reorganizada ainda precisa ser validada no Windows.
+
+## Documentação
+
+- [Arquitetura](docs/ARQUITETURA.md)
+- [Metodologia](docs/METODOLOGIA.md)
+- [Testes](docs/TESTES.md)
+
+## Contexto acadêmico e limitações
 
 Projeto desenvolvido para a disciplina de Computação Gráfica do curso de Engenharia da Computação do Instituto Federal do Maranhão (IFMA).
 
-## Limitações
-
-O Ortho3D constitui um protótipo acadêmico experimental. Os modelos gerados não possuem validação mecânica ou clínica e não devem ser utilizados para tratamento ou imobilização de fraturas reais.
+**Protótipo exclusivamente acadêmico e experimental.** Os modelos não possuem validação mecânica, biológica ou clínica e não devem ser utilizados para tratamento ou imobilização de fraturas reais. As estimativas de fabricação não substituem um fatiador nem ensaios físicos.
