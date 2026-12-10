@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from otimizacao_unificada import (
+from fabricacao.otimizacao_unificada import (
     otimizar_modelo
 )
 

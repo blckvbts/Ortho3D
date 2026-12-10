@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from fabricacao import (
+from fabricacao.preparacao import (
     exportar_para_impressao,
     preparar_impressao
 )

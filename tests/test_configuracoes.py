@@ -1,6 +1,6 @@
 import pytest
 
-from configuracoes_fabricacao import (
+from fabricacao.configuracoes_fabricacao import (
     ConfiguracoesFabricacao
 )
 

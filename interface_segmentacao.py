@@ -42,7 +42,7 @@ from PySide6.QtWidgets import (
     QFileDialog
 )
 
-from segmentacao import (
+from fabricacao.segmentacao import (
 
     SegmentadorOrtese,
 

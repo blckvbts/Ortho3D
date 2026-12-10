@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from fabricacao import (
+from fabricacao.preparacao import (
     verificar_fabricacao,
     posicionar_na_mesa,
     analisar_suportes,

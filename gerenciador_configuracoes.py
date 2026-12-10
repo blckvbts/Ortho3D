@@ -1,6 +1,6 @@
 from PySide6.QtCore import QObject, Signal
 
-from configuracoes_fabricacao import (
+from fabricacao.configuracoes_fabricacao import (
     ConfiguracoesFabricacao
 )
 

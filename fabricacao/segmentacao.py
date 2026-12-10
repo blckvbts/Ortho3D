@@ -14,7 +14,7 @@ from modelos.validacao_anatomica import (
     validar_metade
 )
 
-from otimizacao_orientacao import (
+from fabricacao.otimizacao_orientacao import (
     OtimizadorOrientacao
 )
 

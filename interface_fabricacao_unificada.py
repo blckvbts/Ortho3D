@@ -35,11 +35,11 @@ from PySide6.QtWidgets import (
     QCheckBox
 )
 
-from fabricacao import (
+from fabricacao.preparacao import (
     analisar_suportes,
     exportar_para_impressao
 )
-from otimizacao_unificada import otimizar_modelo
+from fabricacao.otimizacao_unificada import otimizar_modelo
 
 
 # ==========================================

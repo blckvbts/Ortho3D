@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from segmentacao import (
+from fabricacao.segmentacao import (
     cortar_por_plano,
     SegmentadorOrtese
 )

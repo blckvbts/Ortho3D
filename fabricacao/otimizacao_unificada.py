@@ -3,13 +3,13 @@ import time
 import numpy as np
 import trimesh
 
-from fabricacao import (
+from fabricacao.preparacao import (
     analisar_suportes,
     estimar_filamento,
     verificar_fabricacao
 )
 
-from otimizacao_orientacao import (
+from fabricacao.otimizacao_orientacao import (
     OtimizadorOrientacao
 )
 

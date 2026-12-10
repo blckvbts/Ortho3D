@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from otimizacao_unificada import (
+from fabricacao.otimizacao_unificada import (
     otimizar_modelo,
     otimizar_rapido,
     posicionar_malha,
