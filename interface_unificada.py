@@ -198,7 +198,7 @@ class Ortho3DUnificado(QMainWindow):
         )
 
         acao_exportar.triggered.connect(
-            self.modelagem.exportar_stl
+            self.fabricacao.exportar_original
         )
 
         menu_arquivo.addAction(

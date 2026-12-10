@@ -2,10 +2,8 @@ import os
 
 os.environ["QT_API"] = "pyside6"
 
-import json
 import time
 
-from pathlib import Path
 
 import numpy as np
 import pyvista as pv
@@ -30,7 +28,6 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QPushButton,
     QLabel,
-    QFileDialog,
     QMessageBox,
     QProgressBar,
     QSplitter
@@ -48,9 +45,6 @@ from modelos.validacao_anatomica import (
     validar_ortese
 )
 
-from validation import (
-    qualidade_triangulos
-)
 
 
 MATERIAIS = {
@@ -856,29 +850,11 @@ class InterfaceAnatomica(QWidget):
             self.gerar_modelo
         )
 
-        self.botao_exportar = QPushButton(
-            "Exportar STL"
-        )
 
-        self.botao_exportar.setEnabled(
-            False
-        )
 
-        self.botao_exportar.clicked.connect(
-            self.exportar_stl
-        )
 
-        self.botao_relatorio = QPushButton(
-            "Exportar relatorio JSON"
-        )
 
-        self.botao_relatorio.setEnabled(
-            False
-        )
 
-        self.botao_relatorio.clicked.connect(
-            self.exportar_relatorio
-        )
 
         self.progresso = QProgressBar()
 
@@ -896,13 +872,7 @@ class InterfaceAnatomica(QWidget):
             self.botao_gerar
         )
 
-        painel_layout.addWidget(
-            self.botao_exportar
-        )
 
-        painel_layout.addWidget(
-            self.botao_relatorio
-        )
 
         painel_layout.addWidget(
             self.progresso
@@ -946,9 +916,7 @@ class InterfaceAnatomica(QWidget):
 
             "Metade 1",
 
-            "Metade 2",
-
-            "Qualidade dos triangulos"
+            "Metade 2"
         ])
 
         self.modo.currentIndexChanged.connect(
@@ -1192,13 +1160,7 @@ class InterfaceAnatomica(QWidget):
 
     def marcar_alteracao(self, *_):
 
-        self.botao_exportar.setEnabled(
-            False
-        )
 
-        self.botao_relatorio.setEnabled(
-            False
-        )
 
         self.status.setText(
             "Parametros alterados. "
@@ -1427,13 +1389,7 @@ class InterfaceAnatomica(QWidget):
             False
         )
 
-        self.botao_exportar.setEnabled(
-            False
-        )
 
-        self.botao_relatorio.setEnabled(
-            False
-        )
 
         for campo in self.controles:
 
@@ -1507,13 +1463,7 @@ class InterfaceAnatomica(QWidget):
 
         self.restaurar_camera()
 
-        self.botao_exportar.setEnabled(
-            self.dados["aprovada"]
-        )
 
-        self.botao_relatorio.setEnabled(
-            True
-        )
 
         if self.dados["aprovada"]:
 
@@ -1752,55 +1702,20 @@ class InterfaceAnatomica(QWidget):
                 malha
             )
 
-            if modo == "Qualidade dos triangulos":
+            self.plotter.add_mesh(
 
-                modelo.cell_data["Qualidade"] = (
-                    qualidade_triangulos(
-                        malha
-                    )
-                )
+                modelo,
 
-                self.plotter.add_mesh(
+                color=cor,
 
-                    modelo,
+                opacity=opacidade,
 
-                    scalars="Qualidade",
+                show_edges=(
+                    self.wireframe.isChecked()
+                ),
 
-                    preference="cell",
-
-                    cmap="RdYlGn",
-
-                    clim=[0, 1],
-
-                    show_edges=True,
-
-                    opacity=opacidade,
-
-                    show_scalar_bar=(
-                        indice == len(modelos) - 1
-                    ),
-
-                    scalar_bar_args={
-                        "title": "Qualidade"
-                    }
-                )
-
-            else:
-
-                self.plotter.add_mesh(
-
-                    modelo,
-
-                    color=cor,
-
-                    opacity=opacidade,
-
-                    show_edges=(
-                        self.wireframe.isChecked()
-                    ),
-
-                    smooth_shading=True
-                )
+                smooth_shading=True
+            )
 
         self.plotter.add_axes()
 
@@ -1850,189 +1765,9 @@ class InterfaceAnatomica(QWidget):
     # EXPORTACAO STL
     # ======================================
 
-    def exportar_stl(self):
-
-        if not self.modelo_disponivel():
-
-            QMessageBox.warning(
-
-                self,
-
-                "Modelo desatualizado",
-
-                "Gere novamente o modelo."
-            )
-
-            return
-
-        if not self.dados["aprovada"]:
-
-            QMessageBox.warning(
-
-                self,
-
-                "Exportacao bloqueada",
-
-                "A validacao geometrica "
-                "nao foi aprovada."
-            )
-
-            return
-
-        pasta = QFileDialog.getExistingDirectory(
-
-            self,
-
-            "Selecionar pasta de exportacao"
-        )
-
-        if not pasta:
-
-            return
-
-        pasta = Path(pasta)
-
-        nome = self.tipo_gerado
-
-        try:
-
-            self.metade_1.export(
-
-                str(
-                    pasta / f"{nome}_metade_1.stl"
-                )
-            )
-
-            self.metade_2.export(
-
-                str(
-                    pasta / f"{nome}_metade_2.stl"
-                )
-            )
-
-            QMessageBox.information(
-
-                self,
-
-                "Exportacao concluida",
-
-                "As duas metades foram "
-                "exportadas com sucesso."
-            )
-
-        except Exception as erro:
-
-            QMessageBox.critical(
-
-                self,
-
-                "Erro de exportacao",
-
-                str(erro)
-            )
 
 
     # ======================================
     # EXPORTACAO JSON
     # ======================================
 
-    def exportar_relatorio(self):
-
-        if not self.modelo_disponivel():
-
-            QMessageBox.warning(
-
-                self,
-
-                "Modelo indisponivel",
-
-                "Gere novamente o modelo."
-            )
-
-            return
-
-        arquivo, _ = QFileDialog.getSaveFileName(
-
-            self,
-
-            "Salvar relatorio",
-
-            f"{self.tipo_gerado}_relatorio.json",
-
-            "JSON (*.json)"
-        )
-
-        if not arquivo:
-
-            return
-
-        if not arquivo.lower().endswith(".json"):
-
-            arquivo += ".json"
-
-        relatorio = {
-
-            "tipo": self.tipo_gerado,
-
-            "parametros": self.parametros,
-
-            "resultados": self.dados,
-
-            "validacao": self.validacao,
-
-            "finalidade": (
-                "Prototipo academico experimental"
-            )
-        }
-
-        try:
-
-            with open(
-
-                arquivo,
-
-                "w",
-
-                encoding="utf-8"
-
-            ) as f:
-
-                json.dump(
-
-                    relatorio,
-
-                    f,
-
-                    indent=4,
-
-                    ensure_ascii=False,
-
-                    default=lambda x: (
-
-                        x.item()
-
-                        if isinstance(x, np.generic)
-
-                        else str(x)
-                    )
-                )
-
-            QMessageBox.information(
-
-                self,
-
-                "Relatorio",
-
-                "Relatorio salvo com sucesso."
-            )
-
-        except Exception as erro:
-
-            QMessageBox.critical(
-
-                self,
-
-                "Erro no relatorio",
-
-                str(erro)
-            )

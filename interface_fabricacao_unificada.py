@@ -378,6 +378,11 @@ class InterfaceFabricacaoUnificada(QWidget):
         # BOTOES
         # ==================================
 
+        self.botao_original = QPushButton("Exportar STL original")
+        self.botao_original.setEnabled(False)
+        self.botao_original.clicked.connect(self.exportar_original)
+        layout_esquerda.addWidget(self.botao_original)
+
         self.botao_preparar = QPushButton(
             "Otimizar orientacao"
         )
@@ -607,6 +612,8 @@ class InterfaceFabricacaoUnificada(QWidget):
             self.material.setText(
                 "Nao definido"
             )
+
+        self.botao_original.setEnabled(self.gerenciador.aprovado())
 
         self.botao_preparar.setEnabled(
 
@@ -1203,6 +1210,22 @@ class InterfaceFabricacaoUnificada(QWidget):
     # ======================================
     # EXPORTACAO
     # ======================================
+
+    def exportar_original(self):
+        if self.ocupado() or not self.gerenciador.aprovado():
+            QMessageBox.warning(self, "Exportacao bloqueada", "Gere e valide o modelo original.")
+            return
+        pasta = QFileDialog.getExistingDirectory(self, "Selecionar pasta de exportacao")
+        if not pasta:
+            return
+        try:
+            for indice, malha in enumerate(self.gerenciador.obter_malhas(), 1):
+                arquivo = Path(pasta) / f"{self.gerenciador.tipo}_metade_{indice}.stl"
+                with arquivo.open("wb") as destino:
+                    malha.export(destino, file_type="stl")
+            QMessageBox.information(self, "Exportacao concluida", "As duas metades foram exportadas.")
+        except Exception as erro:
+            QMessageBox.critical(self, "Erro de exportacao", str(erro))
 
     def exportar(self):
 
