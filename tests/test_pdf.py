@@ -6,7 +6,7 @@ from relatorios.pdf_unificado import (
     gerar_pdf_unificado
 )
 
-from gerenciador_modelo import (
+from gerenciamento.gerenciador_modelo import (
     GerenciadorModelo
 )
 

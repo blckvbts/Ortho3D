@@ -1,15 +1,15 @@
 import pytest
 import trimesh
 
-from gerenciador_modelo import (
+from gerenciamento.gerenciador_modelo import (
     GerenciadorModelo
 )
 
-from gerenciador_configuracoes import (
+from gerenciamento.gerenciador_configuracoes import (
     GerenciadorConfiguracoes
 )
 
-from controle_revisao import (
+from gerenciamento.controle_revisao import (
     ControleRevisao
 )
 

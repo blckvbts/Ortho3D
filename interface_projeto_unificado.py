@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PySide6.QtGui import QAction
 from PySide6.QtCore import QSignalBlocker
-from gerenciador_configuracoes import GerenciadorConfiguracoes
+from gerenciamento.gerenciador_configuracoes import GerenciadorConfiguracoes
 
 from PySide6.QtWidgets import (
     QFileDialog,
@@ -25,7 +25,7 @@ from interface_segmentacao import (
     InterfaceSegmentacao
 )
 
-from gerenciador_opengl import (
+from gerenciamento.gerenciador_opengl import (
     GerenciadorOpenGL
 )
 

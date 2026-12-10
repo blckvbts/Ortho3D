@@ -4,7 +4,7 @@ from fabricacao.configuracoes_fabricacao import (
     ConfiguracoesFabricacao
 )
 
-from gerenciador_configuracoes import (
+from gerenciamento.gerenciador_configuracoes import (
     GerenciadorConfiguracoes
 )
 

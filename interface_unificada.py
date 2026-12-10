@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
     QMessageBox
 )
 
-from gerenciador_modelo import (
+from gerenciamento.gerenciador_modelo import (
     GerenciadorModelo
 )
 

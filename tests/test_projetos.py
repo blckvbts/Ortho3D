@@ -1,6 +1,6 @@
 import pytest
 
-from projeto_unificado import (
+from gerenciamento.projeto_unificado import (
     criar_projeto,
     salvar_projeto,
     carregar_projeto,
