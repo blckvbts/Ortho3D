@@ -1,24 +1,63 @@
+
+# ==========================================
+# ORTHO3D - GITIGNORE
+# ==========================================
+
+# Ambientes virtuais
 .venv/
 venv/
 env/
+ENV/
+
+# Cache do Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.dll
-*.exe
-*.zip
-build/
-dist/
+*.py[cod]
+*$py.class
+
+# Testes e cobertura
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
+relatorios_testes/
+
+# Compilacao e distribuicao
+build/
+dist/
+*.exe
+*.dll
+*.pyd
+*.so
+
+# Resultados gerados automaticamente
 resultados/
 resultados_*/
 impressao/
-relatorios_testes/
+relatorios_gerados/
 diagnostico_ortho3d.txt
+
+# Arquivos temporarios
+*.tmp
+*.temp
+*.log
+*.bak
+*.zip
+*.rar
+
+# Configuracoes locais
 .vscode/
 .idea/
 .env
+.env.*
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de notebooks
+.ipynb_checkpoints/
+
+# Arquivos acidentais de comandos Git
 egmentacao*
