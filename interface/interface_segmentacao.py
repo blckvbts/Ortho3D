@@ -1,4 +1,4 @@
-﻿
+
 import numpy as np
 import pyvista as pv
 
@@ -47,6 +47,11 @@ from fabricacao.segmentacao import (
     SegmentadorOrtese,
 
     exportar_segmentos
+)
+
+from fabricacao.planejamento_conectores import (
+    analisar_segmentos,
+    sugerir_posicoes_conectores,
 )
 
 
@@ -479,6 +484,25 @@ class InterfaceSegmentacao(QWidget):
 
         esquerda.addWidget(self.texto)
 
+        self.botao_analisar = QPushButton(
+            "Analisar geometria dos segmentos"
+        )
+        self.botao_analisar.clicked.connect(self.analisar_geometria)
+        esquerda.addWidget(self.botao_analisar)
+
+        grupo_conectores = QGroupBox("Posicionamento dos conectores")
+        form_conectores = QFormLayout(grupo_conectores)
+        self.corte_selecionado = QComboBox()
+        form_conectores.addRow("Corte:", self.corte_selecionado)
+        self.quantidade_conectores = QSpinBox()
+        self.quantidade_conectores.setRange(1, 8)
+        self.quantidade_conectores.setValue(2)
+        form_conectores.addRow("Quantidade:", self.quantidade_conectores)
+        self.botao_sugerir_conectores = QPushButton("Sugerir posições")
+        self.botao_sugerir_conectores.clicked.connect(self.sugerir_conectores)
+        form_conectores.addRow(self.botao_sugerir_conectores)
+        esquerda.addWidget(grupo_conectores)
+
         self.botao_exportar = QPushButton(
 
             "Exportar segmentos STL"
@@ -496,9 +520,9 @@ class InterfaceSegmentacao(QWidget):
         )
 
         aviso = QLabel(
-
-            "Prototipo experimental. Os cortes "
-            "nao incluem unioes estruturais."
+            "As sugestões de conectores são geométricas. Para verificar zonas de "
+            "Voronoi e superfície anatômica, forneça essas malhas como zonas de "
+            "exclusão ao serviço de planejamento. Revise clinicamente antes de fabricar."
         )
 
         aviso.setWordWrap(True)
@@ -743,6 +767,12 @@ class InterfaceSegmentacao(QWidget):
 
         self.selecao.blockSignals(False)
 
+        self.corte_selecionado.clear()
+        for indice, corte in enumerate(relatorio.get("cortes", []), start=1):
+            self.corte_selecionado.addItem(
+                f"Corte {indice}: {corte.get('segmento_pai', 'segmento')}", indice - 1
+            )
+
         linhas = [
 
             "RESULTADOS DA SEGMENTACAO",
@@ -829,6 +859,80 @@ class InterfaceSegmentacao(QWidget):
             )
 
         self.visualizar()
+
+    # ======================================
+    # ANALISE GEOMETRICA E CONECTORES
+    # ======================================
+
+    def analisar_geometria(self):
+        if not self.resultado_atual():
+            return
+        try:
+            config = self.resultado["configuracao"]
+            relatorio = analisar_segmentos(
+                self.resultado["segmentos"],
+                dimensoes_impressora=config["mesa"],
+                margem=config["margem"],
+            )
+            linhas = [
+                "ANÁLISE GEOMÉTRICA DOS SEGMENTOS",
+                f"Segmentos analisados: {relatorio['quantidade']}",
+                f"Aprovados: {relatorio['aprovados']}",
+                f"Aprovação global: {relatorio['aprovacao_global']}",
+            ]
+            for item in relatorio["segmentos"]:
+                geo = item["geometria"]
+                impressora = item["impressora"]
+                linhas.extend([
+                    "", f"{item['id']} — aprovado: {item['aprovado']}",
+                    f"Arestas abertas: {geo['arestas_abertas']}",
+                    f"Não manifold: {geo['arestas_nao_manifold']}",
+                    f"Faces degeneradas: {geo['faces_degeneradas']}",
+                    f"Autointerseções: {geo['autointersecoes']}",
+                    f"Dimensões: {impressora['dimensoes_mm']}",
+                    f"Cabe na impressora: {impressora['compativel']}",
+                ])
+            self.texto.setPlainText("\n".join(linhas))
+        except Exception as erro:
+            QMessageBox.critical(self, "Falha na análise", str(erro))
+
+    def sugerir_conectores(self):
+        if not self.resultado_atual():
+            return
+        indice = self.corte_selecionado.currentIndex()
+        cortes = self.resultado["relatorio"].get("cortes", [])
+        if indice < 0 or indice >= len(cortes):
+            QMessageBox.information(self, "Conectores", "Não há corte selecionado.")
+            return
+        corte = cortes[indice]
+        por_id = {item["id"]: item for item in self.resultado["segmentos"]}
+        filhos = corte.get("segmentos_filhos", [])
+        if len(filhos) != 2 or any(fid not in por_id for fid in filhos):
+            QMessageBox.information(
+                self, "Conectores",
+                "Os filhos deste corte foram subdivididos novamente. "
+                "Selecione um corte cujos dois filhos ainda sejam segmentos finais "
+                "para obter sugestões diretas. A API também aceita pares de malhas escolhidos manualmente."
+            )
+            return
+        try:
+            resultado = sugerir_posicoes_conectores(
+                por_id[filhos[0]]["original"],
+                por_id[filhos[1]]["original"],
+                corte["origem"],
+                corte["normal"],
+                quantidade=self.quantidade_conectores.value(),
+            )
+            linhas = [
+                f"SUGESTÕES PARA O CORTE {corte.get('segmento_pai', '')}",
+                f"Pontos encontrados: {len(resultado['sugestoes'])}",
+                resultado.get("aviso", ""),
+                resultado.get("motivo") or "Revise e ajuste manualmente as coordenadas antes de aplicar.",
+                "", "Coordenadas XYZ (mm):",
+            ] + [str(ponto) for ponto in resultado["sugestoes"]]
+            self.texto.setPlainText("\n".join(linhas))
+        except Exception as erro:
+            QMessageBox.warning(self, "Sugestão indisponível", str(erro))
 
     # ======================================
     # VISUALIZACAO

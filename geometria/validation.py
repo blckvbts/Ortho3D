@@ -246,6 +246,44 @@ def verificar_normais(malha):
     )
 
 
+
+def verificar_autointersecoes(malha):
+    """Verifica autointersecoes com Open3D, quando disponivel.
+
+    Retorna None quando a dependencia nao esta instalada, evitando
+    classificar uma verificacao nao executada como aprovada.
+    """
+    try:
+        import open3d as o3d
+    except ImportError:
+        return None
+
+    modelo = o3d.geometry.TriangleMesh()
+    modelo.vertices = o3d.utility.Vector3dVector(
+        np.asarray(malha.vertices, dtype=float)
+    )
+    modelo.triangles = o3d.utility.Vector3iVector(
+        np.asarray(malha.faces, dtype=np.int32)
+    )
+    return bool(modelo.is_self_intersecting())
+
+
+def verificar_dimensoes_impressora(malha, dimensoes_mesa, margem=0.0):
+    """Compara as dimensoes alinhadas aos eixos com o volume util da mesa."""
+    mesa = np.asarray(dimensoes_mesa, dtype=float)
+    margem = float(margem)
+    if mesa.shape != (3,) or not np.isfinite(mesa).all() or np.any(mesa <= 0):
+        raise ValueError("Dimensoes da impressora invalidas.")
+    if not np.isfinite(margem) or margem < 0:
+        raise ValueError("Margem da impressora invalida.")
+    disponivel = mesa - 2.0 * margem
+    dimensoes = np.asarray(malha.extents, dtype=float)
+    return {
+        "dimensoes_mm": dimensoes.tolist(),
+        "volume_util_mm": disponivel.tolist(),
+        "compativel": bool(np.all(dimensoes <= disponivel + 1e-6)),
+    }
+
 # ==========================================
 # ANALISE COMPLETA DA MALHA
 # ==========================================
@@ -482,7 +520,15 @@ def analisar_malha(
     # 8. DICIONARIO DE RESULTADOS
     # ======================================
 
+    autointersecoes = verificar_autointersecoes(malha)
+
     dados = {
+
+        "autointersecoes": autointersecoes,
+
+        "verificacao_autointersecoes_disponivel": (
+            autointersecoes is not None
+        ),
 
         "vertices": int(vertices),
 

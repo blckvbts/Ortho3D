@@ -767,6 +767,11 @@ class SegmentadorOrtese:
                 len(partes)
             )
 
+            corte["segmentos_filhos"] = [
+                f"{identificador}.{i}"
+                for i in range(1, len(partes) + 1)
+            ]
+            corte["conectores_configurados"] = False
             cortes.append(corte)
 
             for i, parte in enumerate(

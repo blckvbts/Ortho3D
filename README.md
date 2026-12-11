@@ -119,3 +119,12 @@ Projeto desenvolvido para a disciplina de Computação Gráfica do curso de Enge
 
 A distribuição executável para Windows está disponível na
 [página de versões do Ortho3D](https://github.com/Emillynay/Ortho3D/releases).
+
+## Fluxo integrado de segmentação e conectores
+
+A aba **Segmentação 3D** também disponibiliza análise geométrica dos segmentos
+e sugestões de posicionamento de conectores para cortes cujos dois filhos
+permanecem como segmentos finais. O planejamento e a aplicação controlada dos
+conectores estão documentados em `docs/ARQUITETURA_ORTHO3D_IMPLEMENTADA.md` e
+implementados em `fabricacao/planejamento_conectores.py`. Para operações booleanas,
+instale também `requirements-connectores.txt`.
